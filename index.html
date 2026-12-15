@@ -5,191 +5,321 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Eficiencia &amp; Norma — Derecho Económico, Regulación y Análisis</title>
   <link rel="stylesheet" href="styles.css" />
-  <!-- Tipografías editoriales clásicas (Serif para titulares, Sans para interfaz) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="[suspicious link removed]" rel="stylesheet" />
 </head>
 <body>
 
-  <!-- Franja superior institucional -->
-  <div class="top-utility-bar">
-    <div class="container utility-inner">
-      <span>Facultad de Derecho · Universidad de Chile · Proyecto Estudiantil Independiente</span>
-      <span>Santiago, Diciembre 2026</span>
+  <!-- Aviso de maqueta: elimina este bloque cuando vayas a publicar -->
+  <div class="staging-banner">
+    <div class="container staging-inner">
+      <span><strong>Modo Maqueta:</strong> Estructura visual en preparación · Sin publicaciones activas</span>
+      <span>Facultad de Derecho · Universidad de Chile</span>
     </div>
   </div>
 
-  <!-- Cabecera principal (Masthead) -->
-  <header class="site-header">
-    <div class="container header-main">
-      <div class="brand-block">
-        <p class="brand-kicker">Análisis Jurídico y Económico</p>
-        <h1 class="brand-title"><a href="#">Eficiencia &amp; Norma</a></h1>
+  <!-- Barra superior utilitaria -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-meta">
+        <span>Santiago, Chile</span>
+        <span class="dot">·</span>
+        <span>Derecho Económico y Análisis</span>
       </div>
-      <div class="header-actions">
-        <a href="#suscripcion" class="btn-outline">Colaborar</a>
+      <div class="top-links">
+        <a href="#newsletter">Newsletter</a>
+        <a href="#colaborar">Colaborar</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cabecera principal estilo El Dínamo -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <a href="#" class="brand">
+        <span class="brand-name">Eficiencia <span class="brand-amp">&amp;</span> Norma</span>
+        <span class="brand-sub">Diario de Derecho Económico, Regulación y Economía Nacional</span>
+      </a>
+
+      <div class="header-cta">
+        <a href="#dossier" class="btn-dossier">Dossier</a>
       </div>
     </div>
 
-    <!-- Navegación por ejes editoriales -->
-    <nav class="main-nav" aria-label="Secciones del diario">
-      <div class="container nav-scroll">
+    <!-- Navegación principal -->
+    <nav class="main-nav" id="mainNav" aria-label="Secciones principales">
+      <div class="container nav-inner">
         <a href="#portada" class="nav-link active">Portada</a>
-        <a href="#libre-competencia" class="nav-link">Libre Competencia</a>
-        <a href="#ambiental" class="nav-link">Derecho Ambiental</a>
-        <a href="#consumidor" class="nav-link">Consumidor</a>
-        <a href="#economia" class="nav-link">Economía (Micro &amp; Macro)</a>
-        <a href="#columnas" class="nav-link">Opinión</a>
+        <a href="#actualidad" class="nav-link">Libre Competencia</a>
+        <a href="#actualidad" class="nav-link">Derecho Ambiental</a>
+        <a href="#actualidad" class="nav-link">Consumidor</a>
+        <a href="#actualidad" class="nav-link">Economía (Micro &amp; Macro)</a>
+        <a href="#opinion" class="nav-link">Opinión</a>
+        <a href="#dossier" class="nav-link">Reportajes</a>
       </div>
     </nav>
   </header>
 
-  <!-- Cinta de indicadores / temas del día -->
-  <div class="briefing-strip">
-    <div class="container briefing-inner">
-      <span class="briefing-badge">En pauta</span>
-      <p><strong>TDLC</strong> evalúa nuevas directrices sobre algoritmos de precios · <strong>SMA</strong> actualiza criterios de daño ambiental · <strong>BCCh</strong> y tasa de política monetaria.</p>
-    </div>
-  </div>
+  <main class="main-content">
 
-  <!-- Contenido principal -->
-  <main class="container main-layout" id="portada">
+    <!-- =====================================================
+         BLOQUE 1: PORTADA + COLUMNA "LO ÚLTIMO" (Estilo El Dínamo)
+         ===================================================== -->
+    <section class="container hero-section" id="portada" aria-label="Portada">
+      <div class="hero-layout">
 
-    <!-- Grilla principal estilo The Economist / El Dínamo -->
-    <section class="hero-grid" aria-label="Noticias destacadas">
+        <!-- Columna izquierda: Nota Principal + 2 Secundarias -->
+        <div class="hero-primary">
+          <article class="lead-card placeholder-card">
+            <div class="media-box ratio-16-9">
+              <span>Espacio para fotografía o gráfico principal (16:9)</span>
+            </div>
+            <div class="card-body">
+              <div class="meta-row">
+                <span class="badge badge-primary">Sección Principal</span>
+                <span class="meta-date">Fecha · Tiempo de lectura</span>
+              </div>
+              <h1 class="lead-title">[Espacio reservado para el titular principal de portada]</h1>
+              <p class="lead-excerpt">
+                [Espacio reservado para la bajada de 2 o 3 líneas que resume el enfoque jurídico y económico del artículo principal.]
+              </p>
+              <span class="author-line">Por [Nombre del autor / Redacción]</span>
+            </div>
+          </article>
 
-      <!-- Nota principal -->
-      <article class="lead-story">
-        <div class="story-meta">
-          <span class="section-tag tag-competencia">Libre Competencia</span>
-          <span class="read-time">⏱ 6 min de lectura</span>
+          <div class="sub-hero-grid">
+            <article class="sub-card placeholder-card">
+              <div class="media-box ratio-16-10">
+                <span>Imagen (16:10)</span>
+              </div>
+              <div class="meta-row">
+                <span class="badge badge-navy">Sección</span>
+                <span class="meta-date">Fecha</span>
+              </div>
+              <h2 class="sub-title">[Titular de nota secundaria izquierda]</h2>
+              <span class="author-line">Por [Autor]</span>
+            </article>
+
+            <article class="sub-card placeholder-card">
+              <div class="media-box ratio-16-10">
+                <span>Imagen (16:10)</span>
+              </div>
+              <div class="meta-row">
+                <span class="badge badge-green">Sección</span>
+                <span class="meta-date">Fecha</span>
+              </div>
+              <h2 class="sub-title">[Titular de nota secundaria derecha]</h2>
+              <span class="author-line">Por [Autor]</span>
+            </article>
+          </div>
         </div>
-        <h2 class="lead-title">
-          <a href="#articulo-ejemplo">Precios dinámicos y colusión tácita: el nuevo frente del TDLC frente a la economía de plataformas</a>
-        </h2>
-        <p class="lead-dek">
-          Cuando los algoritmos fijan tarifas en milisegundos, la prueba tradicional de acuerdo explícito queda corta. Qué herramientas económicas están usando las agencias de competencia en 2026.
-        </p>
-        <figure class="lead-media">
-          <div class="media-placeholder" aria-hidden="true">
-            <span>Espacio para gráfico de datos o fotografía editorial (16:9)</span>
+
+        <!-- Columna derecha: Lo Último -->
+        <aside class="latest-sidebar" aria-label="Lo último">
+          <div class="section-bar">
+            <h2 class="section-bar-title">Lo Último</h2>
           </div>
-          <figcaption>Análisis de dispersión de precios en mercados digitales regulados.</figcaption>
-        </figure>
-        <p class="story-byline">Por <strong>Redacción Eficiencia &amp; Norma</strong> · 15 de diciembre de 2026</p>
-      </article>
 
-      <!-- Columna lateral derecha: Lo último / En breve -->
-      <aside class="sidebar-feed" aria-label="Últimas publicaciones">
-        <h3 class="sidebar-heading">Últimas publicaciones</h3>
+          <div class="latest-list">
+            <article class="latest-item">
+              <div class="meta-row">
+                <span class="badge badge-outline">Libre Competencia</span>
+                <span class="meta-time">HH:MM</span>
+              </div>
+              <h3 class="latest-title">[Espacio para nota breve reciente #1]</h3>
+              <span class="author-line">[Autor]</span>
+            </article>
 
-        <article class="feed-item" id="ambiental">
-          <div class="story-meta">
-            <span class="section-tag tag-ambiental">Derecho Ambiental</span>
-            <span class="read-time">⏱ 4 min</span>
+            <article class="latest-item">
+              <div class="meta-row">
+                <span class="badge badge-outline">Derecho Ambiental</span>
+                <span class="meta-time">HH:MM</span>
+              </div>
+              <h3 class="latest-title">[Espacio para nota breve reciente #2]</h3>
+              <span class="author-line">[Autor]</span>
+            </article>
+
+            <article class="latest-item">
+              <div class="meta-row">
+                <span class="badge badge-outline">Consumidor</span>
+                <span class="meta-time">HH:MM</span>
+              </div>
+              <h3 class="latest-title">[Espacio para nota breve reciente #3]</h3>
+              <span class="author-line">[Autor]</span>
+            </article>
+
+            <article class="latest-item">
+              <div class="meta-row">
+                <span class="badge badge-outline">Economía</span>
+                <span class="meta-time">HH:MM</span>
+              </div>
+              <h3 class="latest-title">[Espacio para nota breve reciente #4]</h3>
+              <span class="author-line">[Autor]</span>
+            </article>
+
+            <article class="latest-item">
+              <div class="meta-row">
+                <span class="badge badge-outline">Regulación</span>
+                <span class="meta-time">HH:MM</span>
+              </div>
+              <h3 class="latest-title">[Espacio para nota breve reciente #5]</h3>
+              <span class="author-line">[Autor]</span>
+            </article>
           </div>
-          <h4 class="feed-title"><a href="#">Evaluación ambiental estratégica y certeza jurídica para proyectos de hidrógeno verde</a></h4>
-          <p class="feed-excerpt">Balance entre estándares de conservación y plazos del SEA en la macrozona sur.</p>
-        </article>
+        </aside>
 
-        <article class="feed-item" id="consumidor">
-          <div class="story-meta">
-            <span class="section-tag tag-consumidor">Consumidor</span>
-            <span class="read-time">⏱ 5 min</span>
-          </div>
-          <h4 class="feed-title"><a href="#">Cláusulas abusivas en contratos digitales: alcance real de las multas tras la reforma</a></h4>
-          <p class="feed-excerpt">Cómo cambian los incentivos de cumplimiento preventivo en comercio electrónico.</p>
-        </article>
-
-        <article class="feed-item" id="economia">
-          <div class="story-meta">
-            <span class="section-tag tag-economia">Macroeconomía</span>
-            <span class="read-time">⏱ 7 min</span>
-          </div>
-          <h4 class="feed-title"><a href="#">Regla fiscal y productividad: el debate presupuestario visto desde el derecho público</a></h4>
-          <p class="feed-excerpt">Implicancias macroeconómicas de la rigidez del gasto y la inversión en infraestructura.</p>
-        </article>
-      </aside>
-    </section>
-
-    <hr class="section-divider" />
-
-    <!-- Sección de tarjetas por área (4 columnas en escritorio, 2 en tablet, 1 en móvil) -->
-    <section class="sections-showcase" aria-label="Análisis por área">
-      <div class="section-header-row">
-        <h2 class="block-title">Análisis por Sección</h2>
-        <span class="block-subtitle">Derecho Económico &amp; Política Pública</span>
-      </div>
-
-      <div class="cards-grid">
-        <article class="card">
-          <span class="section-tag tag-competencia">Libre Competencia</span>
-          <h3 class="card-title"><a href="#">Control de fusiones en mercados de datos: ¿umbral de facturación o valor de transacción?</a></h3>
-          <p class="card-text">Revisión comparada de las adquisiciones en etapas tempranas y su impacto en la innovación.</p>
-          <span class="read-time">⏱ 5 min de lectura</span>
-        </article>
-
-        <article class="card">
-          <span class="section-tag tag-ambiental">Derecho Ambiental</span>
-          <h3 class="card-title"><a href="#">Mercados de carbono y responsabilidad extendida: incentivos económicos en la Ley REP</a></h3>
-          <p class="card-text">Un análisis microeconómico sobre cómo internalizar externalidades negativas en la industria.</p>
-          <span class="read-time">⏱ 6 min de lectura</span>
-        </article>
-
-        <article class="card">
-          <span class="section-tag tag-consumidor">Consumidor</span>
-          <h3 class="card-title"><a href="#">Asimetrías de información en créditos de consumo y el rol del SERNAC</a></h3>
-          <p class="card-text">Por qué la transparencia estandarizada reduce costos de búsqueda y mejora la competencia bancaria.</p>
-          <span class="read-time">⏱ 4 min de lectura</span>
-        </article>
-
-        <article class="card" id="columnas">
-          <span class="section-tag tag-economia">Microeconomía</span>
-          <h3 class="card-title"><a href="#">Regulación de servicios sanitarios y tarifas eficientes: lecciones de la última fijación</a></h3>
-          <p class="card-text">El equilibrio entre tasa de retorno de la empresa modelo y bienestar del usuario final.</p>
-          <span class="read-time">⏱ 8 min de lectura</span>
-        </article>
       </div>
     </section>
 
-    <hr class="section-divider" />
+    <!-- =====================================================
+         BLOQUE 2: FRANJA DE OPINIÓN (Estilo El Dínamo)
+         ===================================================== -->
+    <section class="opinion-band" id="opinion" aria-label="Opinión">
+      <div class="container">
+        <div class="section-bar">
+          <h2 class="section-bar-title">Opinión &amp; Columnas</h2>
+          <span class="section-bar-note">Espacio para académicos, estudiantes y columnistas invitados</span>
+        </div>
 
-    <!-- Ejemplo de artículo completo optimizado para lectura en pantalla -->
-    <section class="article-reader" id="articulo-ejemplo" aria-label="Lectura destacada">
-      <div class="article-container">
-        <header class="article-header">
-          <div class="story-meta">
-            <span class="section-tag tag-competencia">Lectura Destacada · Libre Competencia</span>
-            <span class="read-time">⏱ 6 min de lectura</span>
+        <div class="opinion-grid">
+          <article class="opinion-card">
+            <div class="opinion-avatar" aria-hidden="true">C1</div>
+            <div class="opinion-content">
+              <span class="badge badge-primary">Opinión</span>
+              <h3 class="opinion-title">[Título de columna de opinión #1]</h3>
+              <span class="author-line">[Nombre del Columnista]</span>
+            </div>
+          </article>
+
+          <article class="opinion-card">
+            <div class="opinion-avatar" aria-hidden="true">C2</div>
+            <div class="opinion-content">
+              <span class="badge badge-primary">Opinión</span>
+              <h3 class="opinion-title">[Título de columna de opinión #2]</h3>
+              <span class="author-line">[Nombre del Columnista]</span>
+            </div>
+          </article>
+
+          <article class="opinion-card">
+            <div class="opinion-avatar" aria-hidden="true">C3</div>
+            <div class="opinion-content">
+              <span class="badge badge-primary">Opinión</span>
+              <h3 class="opinion-title">[Título de columna de opinión #3]</h3>
+              <span class="author-line">[Nombre del Columnista]</span>
+            </div>
+          </article>
+
+          <article class="opinion-card">
+            <div class="opinion-avatar" aria-hidden="true">C4</div>
+            <div class="opinion-content">
+              <span class="badge badge-primary">Opinión</span>
+              <h3 class="opinion-title">[Título de columna de opinión #4]</h3>
+              <span class="author-line">[Nombre del Columnista]</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         BLOQUE 3: ACTUALIDAD POR EJES TEMÁTICOS
+         ===================================================== -->
+    <section class="container actuality-section" id="actualidad" aria-label="Actualidad por área">
+      <div class="section-bar">
+        <h2 class="section-bar-title">Actualidad por Área</h2>
+        <span class="section-bar-note">4 columnas en escritorio · 2 en tablet · 1 en móvil</span>
+      </div>
+
+      <div class="cards-4-grid">
+        <article class="news-card placeholder-card">
+          <div class="media-box ratio-16-9"><span>Imagen (16:9)</span></div>
+          <div class="meta-row">
+            <span class="badge badge-primary">Libre Competencia</span>
           </div>
-          <h2 class="article-h1">Precios dinámicos y colusión tácita: el nuevo frente del TDLC</h2>
-          <p class="article-lead">
-            <strong>La automatización comercial promete eficiencia, pero también abre zonas grises jurídicas.</strong> Este análisis revisa por qué las herramientas clásicas del derecho antimonopolios necesitan actualizarse frente a algoritmos autónomos.
-          </p>
-        </header>
+          <h3 class="news-title">[Titular de análisis en Libre Competencia]</h3>
+          <p class="news-excerpt">[Bajada breve de 2 líneas para escaneo rápido.]</p>
+          <span class="author-line">[Autor] · [Fecha]</span>
+        </article>
 
-        <div class="article-body">
-          <h3>1. El problema económico de la fijación algorítmica</h3>
-          <p>
-            En mercados digitales transparentes, los algoritmos de precios monitorean a la competencia en tiempo real y ajustan tarifas automáticamente.
-          </p>
-          <p>
-            Aunque esto puede acelerar la convergencia hacia precios competitivos, también facilita equilibrios supracompetitivos sin necesidad de comunicación humana directa.
-          </p>
+        <article class="news-card placeholder-card">
+          <div class="media-box ratio-16-9"><span>Imagen (16:9)</span></div>
+          <div class="meta-row">
+            <span class="badge badge-green">Derecho Ambiental</span>
+          </div>
+          <h3 class="news-title">[Titular de análisis en Derecho Ambiental]</h3>
+          <p class="news-excerpt">[Bajada breve de 2 líneas para escaneo rápido.]</p>
+          <span class="author-line">[Autor] · [Fecha]</span>
+        </article>
 
-          <h3>2. El desafío probatorio bajo el DL 211</h3>
-          <p>
-            <strong>La normativa exige acreditar un acuerdo o práctica concertada.</strong> Cuando dos sistemas aprenden por ensayo y error a evitar guerras de precios, determinar la intencionalidad o el contacto ilícito se vuelve complejo.
-          </p>
+        <article class="news-card placeholder-card">
+          <div class="media-box ratio-16-9"><span>Imagen (16:9)</span></div>
+          <div class="meta-row">
+            <span class="badge badge-amber">Consumidor</span>
+          </div>
+          <h3 class="news-title">[Titular de análisis en Derecho del Consumidor]</h3>
+          <p class="news-excerpt">[Bajada breve de 2 líneas para escaneo rápido.]</p>
+          <span class="author-line">[Autor] · [Fecha]</span>
+        </article>
 
-          <aside class="article-sources-box">
-            <h4>Referencias y documentos del bloque</h4>
-            <ul>
-              <li><a href="#">Decreto Ley N° 211 sobre Libre Competencia</a></li>
-              <li><a href="#">Guía de la OCDE sobre Algoritmos y Colusión</a></li>
-            </ul>
-          </aside>
+        <article class="news-card placeholder-card">
+          <div class="media-box ratio-16-9"><span>Imagen (16:9)</span></div>
+          <div class="meta-row">
+            <span class="badge badge-navy">Economía Nacional</span>
+          </div>
+          <h3 class="news-title">[Titular de análisis Micro / Macroeconomía]</h3>
+          <p class="news-excerpt">[Bajada breve de 2 líneas para escaneo rápido.]</p>
+          <span class="author-line">[Autor] · [Fecha]</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         BLOQUE 4: BANDA OSCURA PARA REPORTAJES / DOSSIER
+         ===================================================== -->
+    <section class="dossier-band" id="dossier" aria-label="Reportajes y Dossier">
+      <div class="container">
+        <div class="section-bar section-bar-dark">
+          <h2 class="section-bar-title">Reportajes &amp; Dossier</h2>
+          <span class="section-bar-note">Investigaciones de fondo y lectura larga</span>
+        </div>
+
+        <div class="dossier-grid">
+          <article class="dossier-card">
+            <div class="media-box media-box-dark ratio-16-9">
+              <span>Portada de Reportaje (16:9)</span>
+            </div>
+            <span class="badge badge-light">Reportaje</span>
+            <h3 class="dossier-title">[Espacio para título de reportaje en profundidad #1]</h3>
+            <p class="dossier-excerpt">[Resumen breve del trabajo de investigación o análisis de jurisprudencia.]</p>
+            <span class="author-line-light">[Autor] · ⏱ [X] min</span>
+          </article>
+
+          <article class="dossier-card">
+            <div class="media-box media-box-dark ratio-16-9">
+              <span>Portada de Reportaje (16:9)</span>
+            </div>
+            <span class="badge badge-light">Dossier Económico</span>
+            <h3 class="dossier-title">[Espacio para título de reportaje en profundidad #2]</h3>
+            <p class="dossier-excerpt">[Resumen breve del informe macro/microeconómico o estudio de caso.]</p>
+            <span class="author-line-light">[Autor] · ⏱ [X] min</span>
+          </article>
+
+          <article class="dossier-card">
+            <div class="media-box media-box-dark ratio-16-9">
+              <span>Portada de Reportaje (16:9)</span>
+            </div>
+            <span class="badge badge-light">Entrevista</span>
+            <h3 class="dossier-title">[Espacio para entrevista o conversación editorial #3]</h3>
+            <p class="dossier-excerpt">[Cita destacada o presentación del entrevistado.]</p>
+            <span class="author-line-light">[Autor] · ⏱ [X] min</span>
+          </article>
         </div>
       </div>
     </section>
@@ -197,36 +327,38 @@
   </main>
 
   <!-- Pie de página -->
-  <footer class="site-footer" id="suscripcion">
+  <footer class="site-footer" id="colaborar">
     <div class="container footer-grid">
       <div>
-        <h2 class="footer-brand">Eficiencia &amp; Norma</h2>
+        <div class="footer-brand">Eficiencia &amp; Norma</div>
         <p class="footer-desc">
-          Diario digital estudiantil de análisis en Libre Competencia, Derecho Ambiental, Derecho del Consumidor y Economía Nacional. Facultad de Derecho, Universidad de Chile.
+          Proyecto editorial independiente de la Facultad de Derecho de la Universidad de Chile. Análisis en Libre Competencia, Derecho Ambiental, Derecho del Consumidor y Economía Nacional.
         </p>
       </div>
-      <div class="footer-links">
+      <div class="footer-col">
         <h3>Secciones</h3>
         <ul>
-          <li><a href="#libre-competencia">Libre Competencia</a></li>
-          <li><a href="#ambiental">Derecho Ambiental</a></li>
-          <li><a href="#consumidor">Derecho del Consumidor</a></li>
-          <li><a href="#economia">Economía Nacional</a></li>
+          <li><a href="#actualidad">Libre Competencia</a></li>
+          <li><a href="#actualidad">Derecho Ambiental</a></li>
+          <li><a href="#actualidad">Derecho del Consumidor</a></li>
+          <li><a href="#actualidad">Economía Nacional</a></li>
         </ul>
       </div>
-      <div class="footer-links">
-        <h3>Equipo y Edición</h3>
+      <div class="footer-col" id="newsletter">
+        <h3>Proyecto</h3>
         <ul>
-          <li><a href="#">Comité Editorial</a></li>
-          <li><a href="#">Guía para Colaboradores</a></li>
-          <li><a href="#">Repositorio en GitHub</a></li>
+          <li><a href="#">Quiénes somos</a></li>
+          <li><a href="#">Política editorial</a></li>
+          <li><a href="#">Guía para colaboradores</a></li>
+          <li><a href="#">Contacto</a></li>
         </ul>
       </div>
     </div>
     <div class="container footer-bottom">
-      <p>© 2026 Eficiencia &amp; Norma · Proyecto publicado con GitHub Pages.</p>
+      <span>© 2026 Eficiencia &amp; Norma · Maqueta base en desarrollo</span>
     </div>
   </footer>
 
+  <script src="app.js"></script>
 </body>
 </html>
