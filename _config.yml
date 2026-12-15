@@ -1,9 +1,0 @@
-title: "Eficiencia & Norma"
-description: "Diario de regulación económica, libre competencia y políticas públicas"
-# O déjalo vacío "" si renombraste el repositorio a .github.io
-baseurl: "/Diario"
-url: "https://eficiencia-norma.github.io"
-
-# Opciones de compilación limpia
-markdown: kramdown
-permalink: /:year/:month/:day/:title/
