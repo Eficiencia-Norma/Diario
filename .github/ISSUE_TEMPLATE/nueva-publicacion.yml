@@ -1,0 +1,67 @@
+name: "Enviar Publicación (Artículo / Opinión / Seminario)"
+description: "Usa este formulario para enviar textos, documentos o material para Eficiencia & Norma."
+title: "[Envío]: "
+labels: ["pendiente-revision"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Mesa de Entrada — Eficiencia & Norma
+        Completa los datos y adjunta tu documento al final. No necesitas saber programar.
+
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo de publicación
+      options:
+        - Artículo de Análisis
+        - Columna de Opinión
+        - Entrevista
+        - Reportaje / Dossier
+        - Seminario o Evento
+    validations:
+      required: true
+
+  - type: dropdown
+    id: seccion
+    attributes:
+      label: Área temática
+      options:
+        - Libre Competencia
+        - Derecho Ambiental
+        - Derecho del Consumidor
+        - Economía Nacional (Micro & Macro)
+    validations:
+      required: true
+
+  - type: input
+    id: autor
+    attributes:
+      label: Nombre del autor o autora
+      placeholder: "Ej. Sofía Martínez — Estudiante 4° año"
+    validations:
+      required: true
+
+  - type: input
+    id: titular
+    attributes:
+      label: Titular propuesto
+      placeholder: "Máximo 12-15 palabras, directo y claro"
+    validations:
+      required: true
+
+  - type: textarea
+    id: bajada
+    attributes:
+      label: Bajada o resumen breve (2-3 líneas)
+      placeholder: "Explica por qué importa este tema y qué encontrará el lector..."
+    validations:
+      required: true
+
+  - type: upload
+    id: archivo
+    attributes:
+      label: Adjunta tu documento o imágenes
+      description: "Arrastra aquí tu archivo (.docx, .pdf, .pptx) y/o imagen de portada."
+    validations:
+      required: true
