@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Fecha automática en cabecera
+  // Fecha automática
   const dateEl = document.getElementById("currentDate");
   if (dateEl) {
     const today = new Date();
@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
     dateEl.textContent = formatted.charAt(0).toUpperCase() + formatted.slice(1);
   }
 
-  // 2. Menú lateral (Drawer) para tablet y móvil
+  // Menú lateral (Tablet y Móvil)
   const drawer = document.getElementById("mobileDrawer");
   const overlay = document.getElementById("drawerOverlay");
   const openBtn = document.getElementById("openDrawerBtn");
@@ -36,26 +36,33 @@ document.addEventListener("DOMContentLoaded", () => {
     link.addEventListener("click", closeDrawer);
   });
 
-  // 3. Filtro por materias
+  // Filtros de materias
   const filterBtns = document.querySelectorAll(".filter-btn");
-  const cards = document.querySelectorAll(".article-card");
+  const emptyState = document.getElementById("emptyState");
 
   function applyFilter(category) {
     filterBtns.forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.filter === category);
     });
 
+    const cards = document.querySelectorAll(".article-card");
+    let visibleCount = 0;
+
     cards.forEach((card) => {
       const match = category === "all" || card.dataset.category === category;
-      card.classList.toggle("hidden", !match);
+      card.style.display = match ? "" : "none";
+      if (match) visibleCount++;
     });
+
+    if (emptyState) {
+      emptyState.style.display = visibleCount === 0 ? "block" : "none";
+    }
   }
 
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => applyFilter(btn.dataset.filter));
   });
 
-  // Permitir filtrar desde la cinta superior o menú lateral
   document.querySelectorAll("[data-filter]").forEach((el) => {
     if (!el.classList.contains("filter-btn")) {
       el.addEventListener("click", () => applyFilter(el.dataset.filter));
