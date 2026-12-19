@@ -1,0 +1,72 @@
+name: Presentación Equipo de Prensa
+description: Envía tu perfil (año, intereses, bio, LinkedIn y foto) para la sección Equipo de Prensa.
+title: "[Perfil]: "
+labels: ["perfil-equipo"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Completa tus datos para aparecer en la sección **Equipo de Prensa** de *Eficiencia & Norma*.
+
+  - type: input
+    id: nombre
+    attributes:
+      label: Nombre completo
+      placeholder: "Ej: Valentina Rojas Pérez"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: cargo
+    attributes:
+      label: Cargo o Rol en el Diario
+      options:
+        - Redactor / Redactora
+        - Editor / Editora
+        - Columnista
+        - Diseño y Audiovisual
+        - Dirección Editorial
+    validations:
+      required: true
+
+  - type: input
+    id: anio
+    attributes:
+      label: Año o Generación
+      placeholder: "Ej: 4° año / Generación 2023"
+    validations:
+      required: true
+
+  - type: input
+    id: intereses
+    attributes:
+      label: Áreas de interés
+      description: Sepáralas por comas.
+      placeholder: "Ej: Derecho Ambiental, Regulación Económica, Libre Competencia"
+    validations:
+      required: true
+
+  - type: textarea
+    id: bio
+    attributes:
+      label: Breve presentación
+      description: Cuéntanos en 2 o 3 líneas quién eres y qué temas cubres.
+      placeholder: "Estudiante de Derecho..."
+    validations:
+      required: true
+
+  - type: input
+    id: linkedin
+    attributes:
+      label: LinkedIn (URL)
+      placeholder: "https://www.linkedin.com/in/tu-perfil"
+    validations:
+      required: false
+
+  - type: upload
+    id: foto
+    attributes:
+      label: Foto de perfil
+      description: Sube o arrastra aquí tu foto (PNG, JPG o WEBP).
+    validations:
+      required: false
