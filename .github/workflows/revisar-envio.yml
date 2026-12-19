@@ -7,6 +7,10 @@ on:
 permissions:
   issues: write
 
+permissions:
+  contents: read
+  issues: write
+
 jobs:
   revisar:
     runs-on: ubuntu-latest
