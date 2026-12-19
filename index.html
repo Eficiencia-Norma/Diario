@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eficiencia &amp; Norma | Diario Digital de Derecho Económico</title>
+  <meta name="description" content="Diario digital del Departamento de Derecho Económico de la Facultad de Derecho de la Universidad de Chile." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Menú lateral desplegable (Tablet y Móvil) -->
+  <div class="drawer-overlay" id="drawerOverlay" aria-hidden="true"></div>
+  <aside class="drawer" id="mobileDrawer" aria-label="Menú de navegación">
+    <div class="drawer-header">
+      <span class="drawer-brand">Eficiencia &amp; Norma</span>
+      <button class="icon-btn" id="closeDrawerBtn" aria-label="Cerrar menú">✕</button>
+    </div>
+    <p class="drawer-subtitle">Secciones</p>
+    <nav class="drawer-nav">
+      <a href="#portada" class="drawer-link">Portada</a>
+      <a href="#opinion" class="drawer-link">Opinión</a>
+      <a href="#entrevistas" class="drawer-link">Entrevistas &amp; Mooties</a>
+      <a href="#materias" class="drawer-link">Materias</a>
+      <a href="#equipo" class="drawer-link">Equipo de Prensa</a>
+    </nav>
+    <div class="drawer-topics">
+      <p class="drawer-subtitle">Áreas Temáticas</p>
+      <a href="#materias" data-filter="consumo" class="drawer-sublink">Derecho del Consumo</a>
+      <a href="#materias" data-filter="financiero" class="drawer-sublink">Financiero y Bancario</a>
+      <a href="#materias" data-filter="competencia" class="drawer-sublink">Libre Competencia</a>
+      <a href="#materias" data-filter="ambiental" class="drawer-sublink">Derecho Ambiental</a>
+      <a href="#materias" data-filter="energia" class="drawer-sublink">Derecho de Energía</a>
+    </div>
+  </aside>
+
+  <!-- Cabecera principal -->
+  <header class="site-header">
+    <div class="top-utility">
+      <div class="container utility-inner">
+        <button class="menu-toggle" id="openDrawerBtn" aria-label="Abrir menú">
+          <span>☰</span> Secciones
+        </button>
+        <span class="institution-tag">Facultad de Derecho · Universidad de Chile</span>
+        <span class="date-tag" id="currentDate">Edición Digital</span>
+      </div>
+    </div>
+
+    <div class="container masthead">
+      <h1 class="site-title">Eficiencia &amp; Norma</h1>
+      <p class="site-tagline">Análisis jurídico y económico · Departamento de Derecho Económico</p>
+    </div>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      <div class="container nav-inner">
+        <a href="#portada">Portada</a>
+        <a href="#opinion">Opinión</a>
+        <a href="#entrevistas">Entrevistas</a>
+        <a href="#entrevistas">Mooties</a>
+        <a href="#materias">Materias</a>
+        <a href="#equipo">Equipo de Prensa</a>
+      </div>
+    </nav>
+
+    <!-- Cinta de temas destacados -->
+    <div class="trending-bar">
+      <div class="container trending-inner">
+        <span class="trending-label">En agenda:</span>
+        <a href="#materias" data-filter="competencia">Libre Competencia</a>
+        <a href="#materias" data-filter="financiero">Financiero y Bancario</a>
+        <a href="#materias" data-filter="consumo">Protección al Consumidor</a>
+        <a href="#entrevistas">Convocatoria Mooties 2026</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Asimétrico (Estilo El Dínamo + tiempos de lectura The Economist) -->
+    <section id="portada" class="container hero-section">
+      <div class="hero-grid">
+        <article class="hero-main">
+          <div class="hero-image-box">
+            <span class="image-placeholder-label">Imagen Principal · Reportaje Destacado</span>
+          </div>
+          <div class="hero-main-content">
+            <span class="kicker">Libre Competencia</span>
+            <h2 class="hero-title">
+              <a href="#">Mercados digitales y control preventivo de fusiones: los desafíos regulatorios de 2026</a>
+            </h2>
+            <p class="hero-excerpt">
+              Un análisis sobre los criterios económicos recientes en materia de concentración de mercado, plataformas tecnológicas y el rol de la institucionalidad fiscalizadora en Chile.
+            </p>
+            <div class="meta-row">
+              <span>Por <strong>Redacción Eficiencia &amp; Norma</strong></span>
+              <span class="read-time">6 min de lectura</span>
+            </div>
+          </div>
+        </article>
+
+        <div class="hero-side">
+          <article class="side-card">
+            <div class="side-card-text">
+              <span class="kicker">Financiero y Bancario</span>
+              <h3><a href="#">Finanzas abiertas y supervisión prudencial: balance a un año de su implementación</a></h3>
+              <p class="side-excerpt">Impactos en competencia bancaria, portabilidad financiera y resguardo de datos de usuarios.</p>
+              <div class="meta-row">
+                <span class="read-time">4 min de lectura</span>
+              </div>
+            </div>
+            <div class="side-thumb">Banca</div>
+          </article>
+
+          <article class="side-card">
+            <div class="side-card-text">
+              <span class="kicker">Derecho de Energía</span>
+              <h3><a href="#">Transición energética y contratos de suministro: seguridad jurídica para nuevas inversiones</a></h3>
+              <p class="side-excerpt">Claves regulatorias frente a la descarbonización y el almacenamiento eléctrico.</p>
+              <div class="meta-row">
+                <span class="read-time">5 min de lectura</span>
+              </div>
+            </div>
+            <div class="side-thumb">Energía</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Franja de Opinión (4 columnas sin foto, estilo The Economist) -->
+    <section id="opinion" class="container section-block">
+      <div class="section-header">
+        <h2>Columnas de Opinión</h2>
+        <span class="section-note">Voces académicas y estudiantiles</span>
+      </div>
+      <div class="opinion-grid">
+        <article class="opinion-card">
+          <span class="kicker">Derecho del Consumo</span>
+          <h3><a href="#">Cláusulas abusivas en contratos de adhesión digitales: el estándar pendiente</a></h3>
+          <p class="author-line">Prof. / Columna Invitada</p>
+          <span class="read-time">4 min de lectura</span>
+        </article>
+
+        <article class="opinion-card">
+          <span class="kicker">Derecho Ambiental</span>
+          <h3><a href="#">Evaluación ambiental e incentivos económicos: cómo evitar la parálisis normativa</a></h3>
+          <p class="author-line">Comité Editorial</p>
+          <span class="read-time">5 min de lectura</span>
+        </article>
+
+        <article class="opinion-card">
+          <span class="kicker">Libre Competencia</span>
+          <h3><a href="#">Algoritmos de precios y colusión tácita: límites de la prueba económica</a></h3>
+          <p class="author-line">Estudiantes Derecho U. de Chile</p>
+          <span class="read-time">3 min de lectura</span>
+        </article>
+
+        <article class="opinion-card">
+          <span class="kicker">Financiero y Bancario</span>
+          <h3><a href="#">Criptoactivos y regulación del mercado de valores: lecciones comparadas</a></h3>
+          <p class="author-line">Área Derecho Financiero</p>
+          <span class="read-time">4 min de lectura</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Bloque Oscuro Destacado: Entrevistas & Mooties (Estilo Insider) -->
+    <section id="entrevistas" class="dark-feature-band">
+      <div class="container">
+        <div class="dark-header">
+          <span class="dark-badge">Especiales</span>
+          <h2>Entrevistas &amp; Mooties</h2>
+        </div>
+
+        <div class="dark-grid">
+          <article class="dark-card featured-interview">
+            <span class="kicker-light">Entrevista del Mes</span>
+            <h3><a href="#">“El Derecho Económico exige leer las normas junto a la realidad empírica de los mercados”</a></h3>
+            <p class="dark-excerpt">
+              Conversamos con académicos del Departamento de Derecho Económico sobre los nuevos desafíos regulatorios y la formación interdisciplinaria en la Facultad.
+            </p>
+            <div class="meta-row-light">
+              <span>Entrevista · 8 min de lectura</span>
+            </div>
+          </article>
+
+          <article class="dark-card mooties-box">
+            <span class="kicker-light">Mooties · Competencias Internacionales</span>
+            <h3><a href="#">Ruta de equipos de Derecho Económico en competencias Moot 2026</a></h3>
+            <p class="dark-excerpt">
+              Seguimiento de los equipos de la Facultad en competencias de arbitraje comercial, libre competencia y litigación económica: cronograma, entrenamientos y resultados.
+            </p>
+            <ul class="moot-list">
+              <li><strong>Arbitraje Comercial y de Inversiones:</strong> Preparación de memoriales.</li>
+              <li><strong>Competencia de Libre Competencia:</strong> Casos simulados ante tribunal económico.</li>
+              <li><strong>Derecho del Consumo y Regulación:</strong> Talleres abiertos de litigación.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección por Materias con Filtro Interactivo -->
+    <section id="materias" class="container section-block">
+      <div class="section-header">
+        <h2>Archivo por Materias</h2>
+        <div class="filter-bar" role="tablist" aria-label="Filtrar artículos por materia">
+          <button class="filter-btn active" data-filter="all">Todas</button>
+          <button class="filter-btn" data-filter="consumo">Consumo</button>
+          <button class="filter-btn" data-filter="financiero">Financiero y Bancario</button>
+          <button class="filter-btn" data-filter="competencia">Libre Competencia</button>
+          <button class="filter-btn" data-filter="ambiental">Ambiental</button>
+          <button class="filter-btn" data-filter="energia">Energía</button>
+        </div>
+      </div>
+
+      <div class="articles-grid" id="articlesGrid">
+        <article class="article-card" data-category="consumo">
+          <span class="kicker">Derecho del Consumo</span>
+          <h3><a href="#">Garantía legal y comercio electrónico: criterios recientes en plataformas intermediarias</a></h3>
+          <p>Análisis jurisprudencial sobre la responsabilidad de los marketplaces frente a fallas de productos.</p>
+          <div class="meta-row">
+            <span>Por Redacción Consumo</span>
+            <span class="read-time">4 min</span>
+          </div>
+        </article>
+
+        <article class="article-card" data-category="financiero">
+          <span class="kicker">Financiero y Bancario</span>
+          <h3><a href="#">Fraudes bancarios y estándar de diligencia: balance tras las últimas reformas</a></h3>
+          <p>Cómo distribuye la normativa vigente los riesgos entre emisores de tarjetas y usuarios.</p>
+          <div class="meta-row">
+            <span>Por Redacción Financiero</span>
+            <span class="read-time">5 min</span>
+          </div>
+        </article>
+
+        <article class="article-card" data-category="competencia">
+          <span class="kicker">Libre Competencia</span>
+          <h3><a href="#">Interlocking y participaciones minoritarias en industrias reguladas</a></h3>
+          <p>Revisión de los últimos requerimientos y criterios aplicados en el mercado chileno.</p>
+          <div class="meta-row">
+            <span>Por Redacción Competencia</span>
+            <span class="read-time">6 min</span>
+          </div>
+        </article>
+
+        <article class="article-card" data-category="ambiental">
+          <span class="kicker">Derecho Ambiental</span>
+          <h3><a href="#">Mercados de carbono y responsabilidad extendida del productor en Chile</a></h3>
+          <p>Instrumentos económicos para la gestión ambiental y cumplimiento corporativo.</p>
+          <div class="meta-row">
+            <span>Por Redacción Ambiental</span>
+            <span class="read-time">4 min</span>
+          </div>
+        </article>
+
+        <article class="article-card" data-category="energia">
+          <span class="kicker">Derecho de Energía</span>
+          <h3><a href="#">Acceso abierto a redes de transmisión y proyectos de hidrógeno verde</a></h3>
+          <p>Desafíos tarifarios y permisos sectoriales para la nueva infraestructura energética.</p>
+          <div class="meta-row">
+            <span>Por Redacción Energía</span>
+            <span class="read-time">5 min</span>
+          </div>
+        </article>
+
+        <article class="article-card" data-category="consumo">
+          <span class="kicker">Derecho del Consumo</span>
+          <h3><a href="#">Publicidad verde (greenwashing) y deber de veracidad ante el consumidor</a></h3>
+          <p>Intersección entre regulación ambiental, competencia leal y protección al consumidor.</p>
+          <div class="meta-row">
+            <span>Por Redacción Consumo</span>
+            <span class="read-time">3 min</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sección Equipo de Prensa -->
+    <section id="equipo" class="container section-block">
+      <div class="section-header">
+        <h2>Equipo de Prensa</h2>
+        <span class="section-note">Facultad de Derecho · Universidad de Chile</span>
+      </div>
+      <div class="team-grid">
+        <article class="team-card">
+          <div class="team-avatar">DE</div>
+          <h3>Dirección Editorial</h3>
+          <p class="team-role">Coordinación General y Relación con Departamento</p>
+          <p class="team-bio">Estudiante de Derecho · Responsable de línea editorial, pauta y aprobación final de publicaciones.</p>
+          <p class="team-contact">contacto@eficienciaynorma.cl</p>
+        </article>
+
+        <article class="team-card">
+          <div class="team-avatar">EC</div>
+          <h3>Edición de Contenidos</h3>
+          <p class="team-role">Revisión Jurídica y Estilo</p>
+          <p class="team-bio">Equipo encargado de validar citas normativas, jurisprudencia y claridad expositiva de columnas y entrevistas.</p>
+          <p class="team-contact">edicion@eficienciaynorma.cl</p>
+        </article>
+
+        <article class="team-card">
+          <div class="team-avatar">EM</div>
+          <h3>Cobertura Mooties &amp; Extensión</h3>
+          <p class="team-role">Crónicas, Entrevistas y Competencias</p>
+          <p class="team-bio">Seguimiento a equipos Moot de la Facultad, seminarios del Departamento y entrevistas a profesores.</p>
+          <p class="team-contact">mooties@eficienciaynorma.cl</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer oscuro en columnas (Estilo The Economist) -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3 class="footer-brand">Eficiencia &amp; Norma</h3>
+        <p class="footer-desc">
+          Proyecto de diario digital estudiantil para el Departamento de Derecho Económico, Facultad de Derecho de la Universidad de Chile.
+        </p>
+      </div>
+      <div>
+        <h4>Secciones</h4>
+        <ul>
+          <li><a href="#portada">Portada</a></li>
+          <li><a href="#opinion">Opinión</a></li>
+          <li><a href="#entrevistas">Entrevistas</a></li>
+          <li><a href="#entrevistas">Mooties</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Materias</h4>
+        <ul>
+          <li><a href="#materias">Derecho del Consumo</a></li>
+          <li><a href="#materias">Financiero y Bancario</a></li>
+          <li><a href="#materias">Libre Competencia</a></li>
+          <li><a href="#materias">Ambiental y Energía</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Institucional</h4>
+        <ul>
+          <li><a href="#equipo">Equipo de Prensa</a></li>
+          <li><a href="#">Normas Editoriales</a></li>
+          <li><a href="#">Enviar Columna</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Eficiencia &amp; Norma · Pío Nono 1, Providencia, Santiago.</span>
+      <span>Publicado con GitHub Pages</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
