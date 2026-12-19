@@ -16,48 +16,30 @@ jobs:
       - name: Descargar repositorio
         uses: actions/checkout@v4
 
-      - name: Procesar envío y actualizar articulos.json
-        uses: actions/github-script@v7
+      - name: Configurar Python
+        uses: actions/setup-python@v5
         with:
-          script: |
-            const fs = require('fs');
-            const body = context.payload.issue.body || '';
+          python-version: "3.12"
 
-            const extraer = (titulo) => {
-              const regex = new RegExp(`### ${titulo}\\s*\\n+([\\s\\S]*?)(?=\\n### |$)`);
-              const match = body.match(regex);
-              return match ? match[3].trim() : '';
-            };
+      - name: Instalar librerías de extracción
+        run: pip install python-docx pymupdf python-pptx beautifulsoup4 requests
 
-            const archivo = 'articulos.json';
-            const articulos = fs.existsSync(archivo)
-              ? JSON.parse(fs.readFileSync(archivo, 'utf8'))
-              : [];
-
-            const nuevo = {
-              id: context.payload.issue.number,
-              fecha: new Date().toISOString().split('T'),
-              seccion: extraer('Sección del Diario'),
-              materia: extraer('Materia'),
-              titulo: extraer('Título del Artículo'),
-              bajada: extraer('Bajada o Resumen Corto'),
-              autor: extraer('Autor'),
-              cuerpo: extraer('Cuerpo del Artículo'),
-              adjuntos: extraer('Imágenes o archivos adjuntos')
-            };
-
-            articulos.unshift(nuevo);
-            fs.writeFileSync(archivo, JSON.stringify(articulos, null, 2));
+      - name: Procesar artículo y archivos adjuntos
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/procesar_articulo.py
 
       - name: Guardar cambios en el repositorio
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add articulos.json
-          git commit -m "Publicar artículo #${{ github.event.issue.number }}"
+          git add articulos.json img/ adjuntos/
+          git diff --staged --quiet || git commit -m "Publicar artículo #${{ github.event.issue.number }}"
           git push
 
-      - name: Confirmar en el Issue
+      - name: Confirmar publicación en el Issue
         uses: actions/github-script@v7
         with:
           script: |
@@ -65,5 +47,5 @@ jobs:
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: context.payload.issue.number,
-              body: '✅ Artículo publicado en `articulos.json`.'
+              body: '✅ Artículo procesado y publicado en `articulos.json` (con sus imágenes y adjuntos extraídos).'
             });
