@@ -3,10 +3,7 @@ name: Revisión Automática de Envío
 on:
   issues:
     types: [opened]
-
-permissions:
-  issues: write
-
+    
 permissions:
   contents: read
   issues: write
