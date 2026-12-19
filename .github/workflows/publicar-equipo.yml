@@ -38,8 +38,8 @@ jobs:
           git add equipo.json img/equipo/
           git diff --staged --quiet || git commit -m "Agregar perfil de equipo #${{ github.event.issue.number }}"
           git push
-
-      - name: Confirmar en el Issue
+    
+      - name: Confirmar publicación en el Issue
         uses: actions/github-script@v7
         with:
           script: |
@@ -47,5 +47,12 @@ jobs:
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: context.payload.issue.number,
-              body: '✅ Perfil publicado en `equipo.json` y visible en la sección Equipo de Prensa.'
+              body: '✅ Artículo procesado y publicado en `articulos.json` (con sus imágenes y adjuntos extraídos).'
             });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.payload.issue.number,
+              state: 'closed'
+            });
+  
