@@ -13,7 +13,7 @@ ISSUE_BODY = os.environ.get("ISSUE_BODY", "")
 IMG_DIR = "img/articulos"
 ADJ_DIR = "adjuntos"
 JSON_PATH = "articulos.json"
-MAX_BYTES = 20 * 1024 * 1024  # Límite de 20 MB por archivo
+MAX_BYTES = 20 * 1024 * 1024
 
 EXT_IMAGENES = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"}
 EXT_BLOQUEADAS = {".exe", ".bat", ".cmd", ".sh", ".ps1", ".msi", ".js", ".vbs"}
@@ -33,12 +33,10 @@ def extraer_campo(titulo):
 
 def extraer_urls(texto):
     urls = []
-    # Enlaces Markdown [nombre](url) o ![alt](url)
     for m in re.findall(r"!\\[[^\\]]*\]\\((https?://[^\s)]+)\\)|\\[[^\\]]*\]\\((https?://[^\s)]+)\\)", texto):
         u = m[0] or m[1]
         if u and u not in urls:
             urls.append(u)
-    # URLs sueltas (incluyendo user-attachments de GitHub)
     for u in re.findall(r"(?<!\\()(https?://[^\s<>)\"']+)", texto):
         if u not in urls:
             urls.append(u)
@@ -121,7 +119,7 @@ def procesar_docx(ruta_archivo, issue_id, imagenes_out):
 
 
 def procesar_pdf(ruta_archivo, issue_id, imagenes_out):
-    import fitz  # PyMuPDF
+    import fitz
 
     doc = fitz.open(ruta_archivo)
     paginas = []
@@ -157,7 +155,7 @@ def procesar_pptx(ruta_archivo, issue_id, imagenes_out):
                 t = shape.text_frame.text.strip()
                 if t:
                     textos.append(t)
-            if shape.shape_type == 13:  # PICTURE
+            if shape.shape_type == 13:
                 img_idx += 1
                 ext = "." + shape.image.ext.lower()
                 if ext in EXT_IMAGENES:
