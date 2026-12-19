@@ -184,17 +184,61 @@
         </ul>
       </div>
       <div>
-        <h4>Equipo</h4>
-        <ul>
-          <li><a href="#equipo">Equipo de Prensa</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="container footer-bottom">
-      <span>© 2026 Eficiencia &amp; Norma</span>
-      <span>GitHub Pages</span>
-    </div>
-  </footer>
+<section id="equipo-prensa" class="equipo-seccion">
+  <h2>Equipo de Prensa</h2>
+  <div id="equipo-grid" class="equipo-grid"></div>
+</section>
+
+<script>
+  (async function cargarEquipo() {
+    const grid = document.getElementById('equipo-grid');
+    if (!grid) return;
+
+    const resp = await fetch('equipo.json?v=' + Date.now());
+    const equipo = await resp.json();
+    grid.innerHTML = '';
+
+    equipo.forEach((p) => {
+      const card = document.createElement('article');
+      card.className = 'equipo-card';
+
+      const iniciales = (p.nombre || 'EN')
+        .split(' ')
+        .slice(0, 2)
+        .map((n) => n)
+        .join('')
+        .toUpperCase();
+
+      const fotoHtml = p.foto
+        ? `<img src="${p.foto}" alt="${p.nombre}" class="equipo-foto" loading="lazy">`
+        : `<div class="equipo-avatar">${iniciales}</div>`;
+
+      const tagsHtml = (p.intereses || [])
+        .map((t) => `<span class="equipo-tag">${t}</span>`)
+        .join('');
+
+      const linkedinHtml = p.linkedin
+        ? `<a href="${p.linkedin}" target="_blank" rel="noopener noreferrer" class="equipo-linkedin">Ver LinkedIn →</a>`
+        : '';
+
+      card.innerHTML = `
+        <div class="equipo-cabecera">
+          ${fotoHtml}
+          <div>
+            <h3 class="equipo-nombre">${p.nombre}</h3>
+            <p class="equipo-cargo">${p.cargo || ''}</p>
+            ${p.anio ? `<span class="equipo-anio">${p.anio}</span>` : ''}
+          </div>
+        </div>
+        <p class="equipo-bio">${p.bio || ''}</p>
+        ${tagsHtml ? `<div class="equipo-tags">${tagsHtml}</div>` : ''}
+        ${linkedinHtml}
+      `;
+
+      grid.appendChild(card);
+    });
+  })();
+</script>
 
   <script src="app.js"></script>
 </body>
