@@ -26,7 +26,7 @@ def extraer_campo(titulo):
 def extraer_urls(texto):
     urls = []
     for m in re.findall(r"!\\[[^\\]]*\]\\((https?://[^\s)]+)\\)|\\[[^\\]]*\]\\((https?://[^\s)]+)\\)", texto):
-        u = m or m[3]
+        u = m[0] or m[1]
         if u and u not in urls:
             urls.append(u)
     for u in re.findall(r"(?<!\()(https?://[^\s<>)\"']+)", texto):
@@ -47,9 +47,9 @@ def descargar_foto(url):
     cd = resp.headers.get("content-disposition", "")
     m_fn = re.search(r'filename="?([^";]+)"?', cd)
     nombre = m_fn.group(1) if m_fn else os.path.basename(urlparse(url).path)
-    ext = os.path.splitext(nombre)[3].lower()
+    ext = os.path.splitext(nombre)[1].lower()
     if ext not in EXT_IMAGENES:
-        ct = resp.headers.get("content-type", "").split(";").strip().lower()
+        ct = resp.headers.get("content-type", "").split(";")[0].strip().lower()
         ext = {
             "image/png": ".png",
             "image/jpeg": ".jpg",
@@ -94,7 +94,6 @@ def main():
     else:
         equipo = []
 
-    # Evitar duplicados si actualiza su perfil (por ID o por nombre)
     equipo = [
         p for p in equipo
         if p.get("id") != ISSUE_NUMBER and p.get("nombre", "").lower() != nombre.lower()
