@@ -1,0 +1,69 @@
+name: Publicar Artículo Aprobado
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  publicar:
+    if: github.event.label.name == 'aprobado'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Procesar envío y actualizar articulos.json
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = context.payload.issue.body || '';
+
+            const extraer = (titulo) => {
+              const regex = new RegExp(`### ${titulo}\\s*\\n+([\\s\\S]*?)(?=\\n### |$)`);
+              const match = body.match(regex);
+              return match ? match[3].trim() : '';
+            };
+
+            const archivo = 'articulos.json';
+            const articulos = fs.existsSync(archivo)
+              ? JSON.parse(fs.readFileSync(archivo, 'utf8'))
+              : [];
+
+            const nuevo = {
+              id: context.payload.issue.number,
+              fecha: new Date().toISOString().split('T'),
+              seccion: extraer('Sección del Diario'),
+              materia: extraer('Materia'),
+              titulo: extraer('Título del Artículo'),
+              bajada: extraer('Bajada o Resumen Corto'),
+              autor: extraer('Autor'),
+              cuerpo: extraer('Cuerpo del Artículo'),
+              adjuntos: extraer('Imágenes o archivos adjuntos')
+            };
+
+            articulos.unshift(nuevo);
+            fs.writeFileSync(archivo, JSON.stringify(articulos, null, 2));
+
+      - name: Guardar cambios en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add articulos.json
+          git commit -m "Publicar artículo #${{ github.event.issue.number }}"
+          git push
+
+      - name: Confirmar en el Issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.payload.issue.number,
+              body: '✅ Artículo publicado en `articulos.json`.'
+            });
