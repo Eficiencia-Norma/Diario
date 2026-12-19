@@ -1,0 +1,31 @@
+name: Crear Etiquetas del Diario
+
+on:
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  crear:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Crear etiquetas pendiente-revision y aprobado
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const etiquetas = [
+              { name: "pendiente-revision", color: "fbca04", description: "Artículo esperando revisión editorial" },
+              { name: "aprobado", color: "0e8a16", description: "Aprobado para publicar en el diario" }
+            ];
+            for (const label of etiquetas) {
+              try {
+                await github.rest.issues.createLabel({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  ...label
+                });
+              } catch (e) {
+                console.log(`La etiqueta ${label.name} ya existe o no pudo crearse.`);
+              }
+            }
