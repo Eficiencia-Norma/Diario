@@ -3,7 +3,7 @@ import os
 import re
 import zipfile
 import xml.etree.ElementTree as ET
-from datetime import datetime
+from datetime import datetime, timezone
 from urllib.parse import urlparse
 import requests
 
@@ -35,8 +35,8 @@ def extraer_urls(texto):
     urls = []
     # Enlaces Markdown [nombre](url) o ![alt](url)
     for m in re.findall(r"!\\[[^\\]]*\]\\((https?://[^\s)]+)\\)|\\[[^\\]]*\]\\((https?://[^\s)]+)\\)", texto):
-        u = m or m[1]
-        if u not in urls:
+        u = m[0] or m[1]
+        if u and u not in urls:
             urls.append(u)
     # URLs sueltas (incluyendo user-attachments de GitHub)
     for u in re.findall(r"(?<!\\()(https?://[^\s<>)\"']+)", texto):
@@ -58,12 +58,11 @@ def descargar_archivo(url, indice):
     resp = requests.get(url, headers=headers, timeout=30, stream=True)
     resp.raise_for_status()
 
-    # Detectar nombre y extensión desde cabecera o URL
     cd = resp.headers.get("content-disposition", "")
     m_fn = re.search(r'filename="?([^";]+)"?', cd)
     nombre = m_fn.group(1) if m_fn else os.path.basename(urlparse(url).path)
     if not nombre or "." not in nombre:
-        ct = resp.headers.get("content-type", "").split(";").strip()
+        ct = resp.headers.get("content-type", "").split(";")[0].strip().lower()
         ext_map = {
             "image/png": ".png",
             "image/jpeg": ".jpg",
@@ -108,7 +107,6 @@ def procesar_docx(ruta_archivo, issue_id, imagenes_out):
         else:
             bloques.append(txt)
 
-    # Extraer imágenes incrustadas en el .docx
     with zipfile.ZipFile(ruta_archivo, "r") as z:
         for i, item in enumerate(z.namelist(), start=1):
             if item.startswith("word/media/"):
@@ -133,7 +131,7 @@ def procesar_pdf(ruta_archivo, issue_id, imagenes_out):
         if txt:
             paginas.append(txt)
         for img in page.get_images(full=True):
-            xref = img
+            xref = img[0]
             base = doc.extract_image(xref)
             ext = "." + base["ext"].lower()
             if ext in EXT_IMAGENES:
@@ -242,14 +240,12 @@ def main():
         except Exception as e:
             print(f"Aviso procesando {url}: {e}")
 
-    # Si el cuerpo venía vacío o solo con enlaces, usar el texto extraído del documento
     cuerpo_limpio = re.sub(r"!\[[^\]]*\]\([^)]+\\)|https?://\S+", "", cuerpo).strip()
     if len(cuerpo_limpio) < 40 and textos_extraidos:
         cuerpo_final = "\n\n".join(t for t in textos_extraidos if t)
     else:
         cuerpo_final = cuerpo
 
-    # Guardar en articulos.json (reemplaza si el Issue ya existía)
     if os.path.exists(JSON_PATH):
         with open(JSON_PATH, "r", encoding="utf-8") as f:
             articulos = json.load(f)
@@ -259,14 +255,14 @@ def main():
     articulos = [a for a in articulos if a.get("id") != ISSUE_NUMBER]
     nuevo = {
         "id": ISSUE_NUMBER,
-        "fecha": datetime.utcnow().strftime("%Y-%m-%d"),
+        "fecha": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "seccion": seccion,
         "materia": materia,
         "titulo": titulo,
         "bajada": bajada,
         "autor": autor,
         "cuerpo": cuerpo_final,
-        "imagen_portada": imagenes if imagenes else "",
+        "imagen_portada": imagenes[0] if imagenes else "",
         "imagenes": imagenes,
         "descargas": descargas,
     }
