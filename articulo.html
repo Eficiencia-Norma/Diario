@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artículo | Eficiencia &amp; Norma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .article-wrapper {
+      max-width: 760px;
+      margin: 40px auto 64px;
+      padding: 0 20px;
+    }
+    .back-link {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 24px;
+    }
+    .article-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--green);
+      display: block;
+      margin-bottom: 10px;
+    }
+    .article-full-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      line-height: 1.18;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+    .article-lead {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    .article-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+    .article-body {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--text-main);
+    }
+    .article-body p {
+      margin-bottom: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container masthead">
+      <a href="index.html"><h1 class="site-title">Eficiencia &amp; Norma</h1></a>
+      <p class="site-tagline">Departamento de Derecho Económico · Universidad de Chile</p>
+    </div>
+  </header>
+
+  <main class="article-wrapper">
+    <a href="index.html" class="back-link">← Volver a la portada</a>
+    <article id="articleContainer">
+      <p style="color:#595e66;">Cargando publicación...</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>© 2026 Eficiencia &amp; Norma · Facultad de Derecho, Universidad de Chile</span>
+      <a href="index.html">Ir a Portada</a>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("id");
+      const container = document.getElementById("articleContainer");
+
+      fetch("articulos.json")
+        .then((res) => (res.ok ? res.json() : []))
+        .then((articulos) => {
+          const art = articulos.find((a) => a.id === id);
+          if (!art) {
+            container.innerHTML = "<p>No se encontró la publicación solicitada.</p>";
+            return;
+          }
+
+          document.title = `${art.titulo} | Eficiencia & Norma`;
+
+          const parrafos = (art.contenido || "")
+            .split(/\n+/)
+            .filter((p) => p.trim().length > 0)
+            .map((p) => `<p>${p.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>`)
+            .join("");
+
+          container.innerHTML = `
+            <span class="article-kicker">${art.materia} · ${art.seccion}</span>
+            <h1 class="article-full-title">${art.titulo}</h1>
+            <p class="article-lead">${art.bajada}</p>
+            <div class="article-meta">
+              <span>Por <strong>${art.autor}</strong></span>
+              <span>${art.fecha} · <strong>${art.lectura}</strong></span>
+            </div>
+            <div class="article-body">
+              ${parrafos}
+            </div>
+          `;
+        })
+        .catch(() => {
+          container.innerHTML = "<p>Error al cargar el artículo.</p>";
+        });
+    });
+  </script>
+</body>
+</html>
