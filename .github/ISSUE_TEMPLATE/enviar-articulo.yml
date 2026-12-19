@@ -79,3 +79,10 @@ body:
       options:
         - label: Confirmo que el texto es original y cumple con las normas editoriales del diario.
           required: true
+  - type: upload
+    id: adjuntos
+    attributes:
+      label: Imágenes o archivos adjuntos
+      description: Sube o arrastra aquí fotos, gráficos o el documento en PDF.
+    validations:
+      required: false
