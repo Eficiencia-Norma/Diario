@@ -1,0 +1,62 @@
+name: Enviar Artículo al Diario
+description: Sube tu texto o archivo (Word, PDF, PowerPoint, imágenes) para publicación.
+title: "[Artículo]: "
+body:
+  - type: dropdown
+    id: seccion
+    attributes:
+      label: Sección del Diario
+      options:
+        - Portada
+        - Opinión
+        - Entrevistas
+        - Mooties
+        - Materias
+    validations:
+      required: true
+
+  - type: input
+    id: materia
+    attributes:
+      label: Materia
+      placeholder: "Ej: Libre Competencia, Regulación Ambiental..."
+    validations:
+      required: true
+
+  - type: input
+    id: titulo
+    attributes:
+      label: Título del Artículo
+    validations:
+      required: true
+
+  - type: textarea
+    id: bajada
+    attributes:
+      label: Bajada o Resumen Corto
+      description: 1 o 2 líneas que resuman la idea principal.
+    validations:
+      required: true
+
+  - type: input
+    id: autor
+    attributes:
+      label: Autor
+    validations:
+      required: true
+
+  - type: textarea
+    id: cuerpo
+    attributes:
+      label: Cuerpo del Artículo
+      description: Puedes pegar el texto aquí o dejarlo breve si subes un Word/PDF abajo.
+    validations:
+      required: false
+
+  - type: upload
+    id: adjuntos
+    attributes:
+      label: Imágenes o archivos adjuntos
+      description: Arrastra aquí tu .docx, .pdf, .pptx o imágenes sueltas.
+    validations:
+      required: false
