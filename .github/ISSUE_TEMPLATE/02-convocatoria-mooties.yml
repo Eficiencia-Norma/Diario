@@ -1,0 +1,35 @@
+name: Convocatoria Mooties Facultad
+description: Publicar una nueva convocatoria, taller o anuncio para equipos de Moot Court.
+title: "[Mooties]: "
+labels: ["Mooties & Convocatoria"]
+body:
+  - type: input
+    id: competencia
+    attributes:
+      label: Nombre de la competencia o actividad
+      placeholder: Ej. Moot Court de Libre Competencia 2027
+    validations:
+      required: true
+
+  - type: input
+    id: fecha_cierre
+    attributes:
+      label: Fecha límite de postulación
+      placeholder: Ej. 15 de enero de 2027
+    validations:
+      required: true
+
+  - type: textarea
+    id: requisitos
+    attributes:
+      label: Requisitos, bases y enlace de inscripción
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: difusion
+    attributes:
+      label: Confirmación de publicación
+      options:
+        - label: Destacar en la franja superior de la portada del diario
+          required: false
