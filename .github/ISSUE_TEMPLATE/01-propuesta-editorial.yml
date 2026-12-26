@@ -1,0 +1,51 @@
+name: Propuesta de Artículo / Columna / Entrevista
+description: Envía un borrador o propuesta temática para Eficiencia & Norma.
+title: "[Editorial]: "
+labels: ["Revision & Editorial"]
+body:
+  - type: dropdown
+    id: formato
+    attributes:
+      label: Tipo de publicación
+      options:
+        - Noticia / Análisis
+        - Columna de Opinión
+        - Entrevista
+    validations:
+      required: true
+
+  - type: dropdown
+    id: tematica
+    attributes:
+      label: Área temática
+      options:
+        - Derecho Ambiental
+        - Libre Competencia
+        - Derecho del Consumidor
+        - Banca & Finanzas
+        - Economia Nacional
+    validations:
+      required: true
+
+  - type: input
+    id: autor
+    attributes:
+      label: Autor/a o Equipo
+      placeholder: Ej. Nombre Apellido (Facultad de Derecho)
+    validations:
+      required: true
+
+  - type: textarea
+    id: bajada
+    attributes:
+      label: Resumen / Bajada (2-3 líneas)
+      description: Idea central del texto para la portada.
+    validations:
+      required: true
+
+  - type: textarea
+    id: contenido
+    attributes:
+      label: Borrador o enlaces de referencia
+    validations:
+      required: true
