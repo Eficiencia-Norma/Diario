@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eficiencia &amp; Norma — Diario Digital de Derecho Económico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #f6f4ef;
+      --bg-card: #ffffff;
+      --bg-dark: #111111;
+      --text-main: #141414;
+      --text-muted: #55534e;
+      --accent-gold: #d9a404;
+      --accent-gold-soft: #f2d06b;
+      --border-hairline: #dcd8ce;
+      --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --max-width: 1220px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* --- TOP UTILITY BAR --- */
+    .top-bar {
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding: 8px 0;
+    }
+
+    .top-bar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .top-editions {
+      display: flex;
+      gap: 16px;
+      font-weight: 500;
+    }
+
+    .top-editions a:hover {
+      color: var(--text-main);
+    }
+
+    /* --- MASTHEAD --- */
+    .masthead {
+      padding: 22px 0 18px;
+      text-align: center;
+      position: relative;
+    }
+
+    .masthead-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .menu-btn {
+      position: absolute;
+      left: 0;
+      background: none;
+      border: 1px solid var(--border-hairline);
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--bg-paper);
+    }
+
+    .menu-btn:hover {
+      border-color: var(--text-main);
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4.5vw, 3.25rem);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+
+    .brand-title .accent-letter {
+      color: var(--accent-gold);
+    }
+
+    .brand-subtitle {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* --- MAIN NAVIGATION --- */
+    .main-nav {
+      border-top: 1px solid var(--text-main);
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-paper);
+    }
+
+    .nav-list {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      list-style: none;
+      gap: 6px 22px;
+      padding: 11px 0;
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+
+    .nav-list a {
+      padding: 4px 2px;
+      transition: color 0.15s ease;
+    }
+
+    .nav-list a:hover,
+    .nav-list a.active {
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    /* --- TRENDING / CONVOCATORIA STRIP --- */
+    .highlight-strip {
+      background-color: var(--accent-gold-soft);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 8px 0;
+      font-size: 0.82rem;
+    }
+
+    .highlight-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    .badge-moot {
+      background-color: var(--bg-dark);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+    }
+
+    /* --- DRAWER MENU (MOBILE / SECTIONS) --- */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 90;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: -320px;
+      width: 300px;
+      max-width: 85vw;
+      height: 100%;
+      background: #ffffff;
+      z-index: 100;
+      padding: 24px;
+      transition: left 0.25s ease;
+      overflow-y: auto;
+      box-shadow: 4px 0 24px rgba(0, 0, 0, 0.15);
+    }
+
+    .drawer.open {
+      left: 0;
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .drawer-close {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .drawer-links {
+      list-style: none;
+    }
+
+    .drawer-links li {
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .drawer-links a {
+      display: block;
+      padding: 12px 4px;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    /* --- CATEGORY TAG --- */
+    .kicker {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-bottom: 2px solid var(--accent-gold);
+      padding-bottom: 2px;
+      margin-bottom: 8px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .byline {
+      font-style: italic;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    /* --- HERO SECTION (2-COLUMN ASYMMETRIC) --- */
+    .hero-section {
+      padding: 28px 0 36px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .hero-lead {
+      text-align: center;
+    }
+
+    .hero-lead-img {
+      aspect-ratio: 16 / 10;
+      background-color: #ddd8ce;
+      margin-bottom: 8px;
+    }
+
+    .hero-lead-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.65rem, 2.8vw, 2.3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin: 10px auto 12px;
+      max-width: 92%;
+    }
+
+    .hero-lead-title a:hover {
+      text-decoration: underline;
+      text-decoration-color: var(--accent-gold);
+    }
+
+    .hero-lead-excerpt {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 88%;
+      margin: 0 auto;
+    }
+
+    .hero-side {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      border-left: 1px solid var(--border-hairline);
+      padding-left: 24px;
+    }
+
+    .side-story {
+      display: grid;
+      grid-template-columns: 1fr 125px;
+      gap: 14px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .side-story:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .side-story-date {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .side-story-title {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.22;
+      margin-bottom: 8px;
+    }
+
+    .side-story-excerpt {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .side-story-thumb {
+      aspect-ratio: 4 / 5;
+      background-color: #ddd8ce;
+    }
+
+    /* --- 4-COLUMN EDITORIAL SECTIONS --- */
+    .editorial-section {
+      padding: 32px 0 38px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 700;
+    }
+
+    .section-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-bottom: 2px solid var(--accent-gold);
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .card-img {
+      aspect-ratio: 16 / 10;
+      background-color: #ddd8ce;
+      margin-bottom: 6px;
+    }
+
+    .card-date {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      text-align: right;
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .card-excerpt {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* --- OPINIÓN & ENTREVISTAS (3-COLUMN) --- */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .opinion-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* --- MOOTIES & CONVOCATORIAS BANNER --- */
+    .moot-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--text-main);
+      border-left: 6px solid var(--accent-gold);
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .moot-box h3 {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      margin: 8px 0 10px;
+    }
+
+    .moot-list {
+      list-style: none;
+      border-left: 1px solid var(--border-hairline);
+      padding-left: 20px;
+      font-size: 0.88rem;
+    }
+
+    .moot-list li {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .moot-list li:last-child {
+      border-bottom: none;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      margin-top: 14px;
+      background-color: var(--bg-dark);
+      color: #ffffff;
+      padding: 10px 18px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-gold);
+      color: var(--bg-dark);
+    }
+
+    /* --- FOOTER --- */
+    .site-footer {
+      background-color: var(--bg-dark);
+      color: #ffffff;
+      padding: 36px 0;
+      margin-top: 20px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid #2d2d2d;
+    }
+
+    .footer-monogram {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+    }
+
+    .footer-sections {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .footer-sections a:hover {
+      color: var(--accent-gold);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 18px;
+      font-size: 0.78rem;
+      color: #a8a6a0;
+    }
+
+    .footer-legal {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-side {
+        border-left: none;
+        padding-left: 0;
+        border-top: 1px solid var(--border-hairline);
+        padding-top: 24px;
+      }
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid-3,
+      .moot-box {
+        grid-template-columns: 1fr;
+      }
+      .moot-list {
+        border-left: none;
+        padding-left: 0;
+        border-top: 1px solid var(--border-hairline);
+        padding-top: 14px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .grid-4 {
+        grid-template-columns: 1fr;
+      }
+      .side-story {
+        grid-template-columns: 1fr 95px;
+      }
+      .menu-btn span {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- DRAWER LATERAL DE SECCIONES -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="sectionDrawer" aria-label="Menú de secciones">
+    <div class="drawer-header">
+      <strong style="font-family: var(--font-serif); font-size: 1.2rem;">Secciones</strong>
+      <button class="drawer-close" id="closeDrawerBtn" aria-label="Cerrar menú">&times;</button>
+    </div>
+    <ul class="drawer-links">
+      <li><a href="#portada">Portada</a></li>
+      <li><a href="#derecho-ambiental">Derecho Ambiental</a></li>
+      <li><a href="#libre-competencia">Libre Competencia</a></li>
+      <li><a href="#derecho-consumo">Derecho del Consumo</a></li>
+      <li><a href="#bancario-financiero">Bancario y Financiero</a></li>
+      <li><a href="#economia-nacional">Economía Nacional</a></li>
+      <li><a href="#opinion">Columnas de Opinión</a></li>
+      <li><a href="#entrevistas">Entrevistas</a></li>
+      <li><a href="#mooties">Mooties &amp; Convocatorias</a></li>
+    </ul>
+  </aside>
+
+  <!-- BARRA SUPERIOR -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-editions">
+        <a href="#portada">Edición Digital</a>
+        <a href="#mooties">Convocatorias Facultad</a>
+        <a href="#opinion">Enviar Columna</a>
+      </div>
+      <div id="current-date">Edición del día</div>
+    </div>
+  </div>
+
+  <!-- CABECERA EDITORIAL -->
+  <header class="masthead">
+    <div class="container masthead-row">
+      <button class="menu-btn" id="openDrawerBtn" aria-label="Abrir secciones">
+        &#9776; <span>Secciones</span>
+      </button>
+      <div>
+        <h1 class="brand-title">
+          <span class="accent-letter">E</span>ficiencia &amp; <span class="accent-letter">N</span>orma
+        </h1>
+        <p class="brand-subtitle">Derecho Económico · Regulación · Análisis Académico</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVEGACIÓN PRINCIPAL -->
+  <nav class="main-nav" aria-label="Navegación principal">
+    <div class="container">
+      <ul class="nav-list">
+        <li><a href="#derecho-ambiental">Derecho Ambiental</a></li>
+        <li><a href="#libre-competencia">Libre Competencia</a></li>
+        <li><a href="#derecho-consumo">Derecho del Consumo</a></li>
+        <li><a href="#bancario-financiero">Bancario y Financiero</a></li>
+        <li><a href="#economia-nacional">Economía Nacional</a></li>
+        <li><a href="#opinion">Opinión</a></li>
+        <li><a href="#entrevistas">Entrevistas</a></li>
+        <li><a href="#mooties">Mooties</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- FRANJA DESTACADA / CONVOCATORIAS -->
+  <div class="highlight-strip">
+    <div class="container highlight-strip-inner">
+      <span class="badge-moot">Mooties Facultad</span>
+      <span><strong>Convocatoria abierta:</strong> Postulaciones para equipos de Moot Court en Libre Competencia y Arbitraje Internacional.</span>
+      <a href="#mooties" style="text-decoration: underline; font-weight: 600;">Ver bases y plazos &rarr;</a>
+    </div>
+  </div>
+
+  <!-- PORTADA PRINCIPAL -->
+  <main id="portada">
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <!-- NOTICIA PRINCIPAL -->
+        <article class="hero-lead">
+          <img
+            class="hero-lead-img"
+            src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1200&q=80"
+            alt="Imagen referencial de tribunales y regulación"
+          />
+          <div class="meta-row">
+            <span>21 de Diciembre 2026</span>
+            <span>Redacción E&amp;N</span>
+          </div>
+          <div style="margin-top: 10px;">
+            <span class="kicker">Derecho Ambiental</span>
+          </div>
+          <h2 class="hero-lead-title">
+            <a href="#">Titular principal de portada: impacto regulatorio y desafíos de cumplimiento ambiental en proyectos estratégicos</a>
+          </h2>
+          <p class="hero-lead-excerpt">
+            Bajada informativa de dos líneas que resume el núcleo de la noticia, los criterios técnicos de la autoridad y sus efectos económicos inmediatos.
+          </p>
+        </article>
+
+        <!-- NOTICIAS SECUNDARIAS -->
+        <div class="hero-side">
+          <article class="side-story">
+            <div>
+              <span class="kicker">Libre Competencia</span>
+              <div class="side-story-date">21 de Diciembre 2026</div>
+              <h3 class="side-story-title">
+                <a href="#">Análisis de operaciones de concentración y nuevos umbrales de notificación ante la autoridad</a>
+              </h3>
+              <p class="side-story-excerpt">
+                Resumen breve con el criterio económico central y la relevancia práctica para los mercados regulados.
+              </p>
+            </div>
+            <img
+              class="side-story-thumb"
+              src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=400&q=80"
+              alt="Análisis económico y competencia"
+            />
+          </article>
+
+          <article class="side-story">
+            <div>
+              <span class="kicker">Bancario y Financiero</span>
+              <div class="side-story-date">20 de Diciembre 2026</div>
+              <h3 class="side-story-title">
+                <a href="#">Implementación de finanzas abiertas y estándares de ciberseguridad para entidades financieras</a>
+              </h3>
+              <p class="side-story-excerpt">
+                Detalle de los plazos normativos vigentes, exigencias de gobierno corporativo y proyecciones del sector.
+              </p>
+            </div>
+            <img
+              class="side-story-thumb"
+              src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=400&q=80"
+              alt="Regulación bancaria y financiera"
+            />
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4 COLUMNAS: TEMÁTICAS CENTRALES -->
+    <section class="editorial-section" id="derecho-ambiental">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Actualidad Jurídica y Económica</h2>
+          <a href="#economia-nacional" class="section-link">Ver todas las secciones</a>
+        </div>
+
+        <div class="grid-4">
+          <article id="derecho-consumo">
+            <img class="card-img" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80" alt="Derecho del Consumo" />
+            <div class="card-date">20 de Diciembre 2026</div>
+            <span class="kicker">Derecho del Consumo</span>
+            <h3 class="card-title"><a href="#">Criterios jurisprudenciales sobre cláusulas abusivas en comercio electrónico</a></h3>
+            <p class="card-excerpt">Revisión de fallos recientes respecto al deber de información y garantías legales en plataformas digitales.</p>
+            <div class="byline">Equipo Consumo E&amp;N</div>
+          </article>
+
+          <article id="economia-nacional">
+            <img class="card-img" src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=600&q=80" alt="Economía Nacional" />
+            <div class="card-date">19 de Diciembre 2026</div>
+            <span class="kicker">Economía Nacional</span>
+            <h3 class="card-title"><a href="#">Balance macroeconómico: productividad, inversión y marco tributario</a></h3>
+            <p class="card-excerpt">Lectura de las principales cifras fiscales y el debate sobre certeza jurídica para proyectos de largo plazo.</p>
+            <div class="byline">Equipo Economía E&amp;N</div>
+          </article>
+
+          <article id="libre-competencia">
+            <img class="card-img" src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80" alt="Libre Competencia" />
+            <div class="card-date">18 de Diciembre 2026</div>
+            <span class="kicker">Libre Competencia</span>
+            <h3 class="card-title"><a href="#">Algoritmos de precios y riesgos de colusión tácita en mercados digitales</a></h3>
+            <p class="card-excerpt">Cómo abordan las agencias de competencia la fijación automatizada de tarifas y el intercambio de datos.</p>
+            <div class="byline">Equipo Competencia E&amp;N</div>
+          </article>
+
+          <article id="bancario-financiero">
+            <img class="card-img" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80" alt="Bancario y Financiero" />
+            <div class="card-date">17 de Diciembre 2026</div>
+            <span class="kicker">Bancario y Financiero</span>
+            <h3 class="card-title"><a href="#">Medios de pago, fintechs y prevención del fraude bancario</a></h3>
+            <p class="card-excerpt">Análisis de los estándares de responsabilidad y mitigación de riesgos operativos en transferencias.</p>
+            <div class="byline">Equipo Financiero E&amp;N</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPINIÓN Y ENTREVISTAS -->
+    <section class="editorial-section" id="opinion">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Opinión &amp; Entrevistas</h2>
+          <a href="#entrevistas" class="section-link">Archivo editorial</a>
+        </div>
+
+        <div class="grid-3">
+          <article class="opinion-card">
+            <div>
+              <span class="kicker">Columna de Opinión</span>
+              <h3 class="card-title"><a href="#">¿Eficiencia asignativa o tutela cautelar? El dilema regulatorio actual</a></h3>
+              <p class="card-excerpt">Reflexión sobre los límites de la intervención administrativa frente a las fallas de mercado.</p>
+            </div>
+            <div class="byline">Por Autor/a Invitado/a</div>
+          </article>
+
+          <article class="opinion-card" id="entrevistas">
+            <div>
+              <span class="kicker">Entrevista</span>
+              <h3 class="card-title"><a href="#">Diálogo académico sobre el futuro de la litigación económica y ambiental</a></h3>
+              <p class="card-excerpt">Conversación en profundidad sobre prueba pericial económica y estándares de revisión judicial.</p>
+            </div>
+            <div class="byline">Entrevista E&amp;N</div>
+          </article>
+
+          <article class="opinion-card">
+            <div>
+              <span class="kicker">Columna de Opinión</span>
+              <h3 class="card-title"><a href="#">Protección al consumidor financiero en la era de la inteligencia artificial</a></h3>
+              <p class="card-excerpt">Desafíos de transparencia algorítmica en la evaluación crediticia y contratación masiva.</p>
+            </div>
+            <div class="byline">Por Redacción Académica</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESPACIO MOOTIES & CONVOCATORIAS -->
+    <section class="editorial-section" id="mooties" style="border-bottom: none;">
+      <div class="container">
+        <div class="moot-box">
+          <div>
+            <span class="kicker">Apoyo a Mooties de la Facultad</span>
+            <h3>Convocatorias, entrenamientos y recursos para competencias de Moot Court</h3>
+            <p style="font-size: 0.92rem; color: var(--text-muted);">
+              Espacio dedicado a difundir las convocatorias oficiales de la facultad, apoyar a los equipos representantes en sus rondas preparatorias y compartir material bibliográfico y memoriales de referencia.
+            </p>
+            <a href="#" class="btn-primary">Postular / Ver Convocatoria</a>
+          </div>
+
+          <ul class="moot-list">
+            <li><strong>Convocatoria Vigente:</strong> Moot de Libre Competencia — Cierre de postulaciones: 15 de enero.</li>
+            <li><strong>Convocatoria Vigente:</strong> Competencia de Arbitraje Comercial — Inscripción de ayudantes y oradores.</li>
+            <li><strong>Apoyo Académico:</strong> Talleres de litigación oral, redacción de memoriales y análisis económico.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER ESTILO EL DÍNAMO -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-monogram">E&amp;N</div>
+        <div class="footer-sections">
+          <a href="#derecho-ambiental">Derecho Ambiental</a>
+          <a href="#libre-competencia">Libre Competencia</a>
+          <a href="#derecho-consumo">Consumo</a>
+          <a href="#bancario-financiero">Bancario</a>
+          <a href="#economia-nacional">Economía</a>
+          <a href="#opinion">Opinión</a>
+          <a href="#entrevistas">Entrevistas</a>
+          <a href="#mooties">Mooties</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-legal">
+          <a href="#">Quiénes somos</a>
+          <a href="#">Política editorial</a>
+          <a href="#">Envío de columnas</a>
+          <a href="#">Contacto</a>
+        </div>
+        <div>&copy; 2026 Eficiencia &amp; Norma — Publicado con GitHub Pages</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Fecha actual automática en la barra superior
+    const dateEl = document.getElementById("current-date");
+    const opciones = { weekday: "long", year: "numeric", month: "long", day: "numeric" };
+    dateEl.textContent = new Date().toLocaleDateString("es-CL", opciones);
+
+    // Control del menú lateral de secciones
+    const drawer = document.getElementById("sectionDrawer");
+    const backdrop = document.getElementById("drawerBackdrop");
+    const openBtn = document.getElementById("openDrawerBtn");
+    const closeBtn = document.getElementById("closeDrawerBtn");
+
+    function toggleDrawer(open) {
+      drawer.classList.toggle("open", open);
+      backdrop.classList.toggle("open", open);
+    }
+
+    openBtn.addEventListener("click", () => toggleDrawer(true));
+    closeBtn.addEventListener("click", () => toggleDrawer(false));
+    backdrop.addEventListener("click", () => toggleDrawer(false));
+    drawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => toggleDrawer(false));
+    });
+  </script>
+</body>
+</html>
