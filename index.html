@@ -619,7 +619,7 @@
       <div class="top-editions">
         <a href="#portada">Edición Digital</a>
         <a href="#mooties">Convocatorias Facultad</a>
-        <a href="[suspicious link removed]" target="_blank" rel="noopener">Enviar Columna</a>
+        <a href="#" data-repo-path="/issues/new/choose" target="_blank" rel="noopener">Enviar Columna</a>
       </div>
       <div id="current-date">Edición del día</div>
     </div>
@@ -829,7 +829,7 @@
             <p style="font-size: 0.92rem; color: var(--text-muted);">
               Espacio dedicado a difundir las convocatorias oficiales de la facultad, apoyar a los equipos representantes en sus rondas preparatorias y compartir material bibliográfico y memoriales de referencia.
             </p>
-            <a href="[suspicious link removed]" target="_blank" rel="noopener" class="btn-primary">Publicar Convocatoria / Postular</a>
+            <a href="#" data-repo-path="/issues/new/choose" target="_blank" rel="noopener" class="btn-primary">Publicar Convocatoria / Postular</a>
           </div>
 
           <ul class="moot-list">
@@ -862,7 +862,7 @@
         <div class="footer-legal">
           <a href="#">Quiénes somos</a>
           <a href="#">Política editorial</a>
-          <a href="[suspicious link removed]" target="_blank" rel="noopener">Envío de columnas</a>
+          <a href="#" data-repo-path="/issues/new/choose" target="_blank" rel="noopener">Envío de columnas</a>
           <a href="#">Contacto</a>
         </div>
         <div>&copy; 2026 Eficiencia &amp; Norma — Publicado con GitHub Pages</div>
@@ -871,6 +871,12 @@
   </footer>
 
   <script>
+    // Enlaces al repositorio de GitHub para envío de columnas y convocatorias
+    const REPO_BASE = "https://" + "[suspicious link removed]";
+    document.querySelectorAll("[data-repo-path]").forEach((el) => {
+      el.href = REPO_BASE + el.dataset.repoPath;
+    });
+
     // Fecha actual automática en la barra superior
     const dateEl = document.getElementById("current-date");
     const opciones = { weekday: "long", year: "numeric", month: "long", day: "numeric" };
