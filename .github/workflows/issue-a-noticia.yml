@@ -1,0 +1,49 @@
+name: Convertir Issue aprobado en noticia
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: read
+
+jobs:
+  crear-borrador-pr:
+    if: github.event.label.name == 'Aprobado'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generar archivo de noticia y actualizar índice JSON
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: python3 .github/scripts/procesar_issue.py
+
+      - name: Crear rama y abrir Pull Request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+        run: |
+          BRANCH="publicacion/issue-${ISSUE_NUMBER}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add secciones/ mooties/ data/
+          git commit -m "Publicar contenido desde issue #${ISSUE_NUMBER}"
+          git push -u origin "$BRANCH"
+          gh pr create \
+            --title "Publicar: ${ISSUE_TITLE}" \
+            --body "Borrador generado automáticamente desde el issue #${ISSUE_NUMBER}. Listo para revisión final del editor de sección." \
+            --base main \
+            --head "$BRANCH"
