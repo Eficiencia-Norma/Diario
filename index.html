@@ -971,8 +971,10 @@
   </footer>
 
   <script>
-    // Enlaces al repositorio para que el equipo suba sus archivos (.pdf, .docx, .md, .txt)
-    const REPO_BASE = "[suspicious link removed]";
+    // Enlaces al repositorio para subir archivos (.pdf, .docx, .md, .txt)
+    const REPO_OWNER = "Eficiencia-Norma";
+    const REPO_NAME = "Diario";
+    const REPO_BASE = `https://github.com/${REPO_OWNER}/${REPO_NAME}`;
     document.querySelectorAll("[data-repo-path]").forEach((el) => {
       el.href = REPO_BASE + el.dataset.repoPath;
     });
@@ -1021,7 +1023,7 @@
 
         // 1. Actualizar franja superior y caja de Mooties
         if (mooties.length > 0) {
-          const ultimaMoot = mooties[0];
+          const ultimaMoot = mooties;
           const strip = document.querySelector(".highlight-strip-inner span:nth-child(2)");
           if (strip) {
             strip.innerHTML = `<strong>Convocatoria vigente:</strong> ${ultimaMoot.titulo} (${ultimaMoot.bajada})`;
@@ -1037,7 +1039,7 @@
 
         // 2. Actualizar noticia principal de portada
         if (noticias.length > 0) {
-          const principal = noticias[0];
+          const principal = noticias;
           const leadEl = document.querySelector(".hero-lead");
           if (leadEl) {
             leadEl.querySelector(".meta-row").innerHTML = `<span>${principal.fecha}</span><span>${principal.autor}</span>`;
